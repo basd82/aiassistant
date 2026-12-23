@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>COM_AIASSISTANT</name>
+	<creationDate>2026-12</creationDate>
+	<author>Bas van den Dikkenberg</author>
+	<copyright>Copyright (C) HCC</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.4.19</version>
+	<description>COM_AIASSISTANT_XML_DESCRIPTION</description>
+	<element>com_aiassistant</element>
+	<namespace path="src">Hcc\Component\Aiassistant</namespace>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8mb4">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8mb4">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+		</schemas>
+	</update>
+	<files folder="site">
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<media destination="com_aiassistant" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+	<languages folder="site/language">
+		<language tag="en-GB">en-GB/com_aiassistant.ini</language>
+		<language tag="nl-NL">nl-NL/com_aiassistant.ini</language>
+		<language tag="en-GB">en-GB/com_aiassistant.sys.ini</language>
+		<language tag="nl-NL">nl-NL/com_aiassistant.sys.ini</language>
+	</languages>
+	<administration>
+		<menu>COM_AIASSISTANT</menu>
+		<files folder="admin">
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+			<folder>sql</folder>
+			<folder>services</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+		</files>
+		<languages folder="admin/language">
+			<language tag="en-GB">en-GB/com_aiassistant.ini</language>
+			<language tag="nl-NL">nl-NL/com_aiassistant.ini</language>
+			<language tag="en-GB">en-GB/com_aiassistant.sys.ini</language>
+			<language tag="nl-NL">nl-NL/com_aiassistant.sys.ini</language>
+		</languages>
+	</administration>
+</extension>

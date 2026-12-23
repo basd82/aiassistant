@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+	<fields name="params">
+		<fieldset name="basic" label="COM_AIASSISTANT_CONFIG_LABEL">
+			<field name="ollama_url" type="url" label="COM_AIASSISTANT_CONFIG_URL" description="COM_AIASSISTANT_CONFIG_URL_DESC" default="https://ai-int.hobby.nl" required="true" filter="raw" />
+			<field name="ollama_model" type="text" label="COM_AIASSISTANT_CONFIG_MODEL" description="COM_AIASSISTANT_CONFIG_MODEL_DESC" default="qwen3-coder-hcc:latest" required="true" filter="string" />
+			<field name="ollama_excluded_models" type="textarea" label="COM_AIASSISTANT_CONFIG_EXCLUDED_MODELS" description="COM_AIASSISTANT_CONFIG_EXCLUDED_MODELS_DESC" default="" rows="6" filter="raw" />
+			<field name="web_search_enabled" type="radio" label="COM_AIASSISTANT_CONFIG_WEB_SEARCH" description="COM_AIASSISTANT_CONFIG_WEB_SEARCH_DESC" default="0" layout="joomla.form.field.radio.switcher">
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field name="ollama_web_search_api_key" type="password" label="COM_AIASSISTANT_CONFIG_WEB_SEARCH_KEY" description="COM_AIASSISTANT_CONFIG_WEB_SEARCH_KEY_DESC" default="" filter="raw" autocomplete="off" />
+			<field name="max_upload_files" type="number" label="COM_AIASSISTANT_CONFIG_MAX_FILES" description="COM_AIASSISTANT_CONFIG_MAX_FILES_DESC" default="3" min="1" max="10" step="1" filter="integer" />
+			<field name="max_file_size_kb" type="number" label="COM_AIASSISTANT_CONFIG_MAX_FILE_KB" description="COM_AIASSISTANT_CONFIG_MAX_FILE_KB_DESC" default="100" min="1" max="2048" step="1" filter="integer" />
+			<field name="max_total_upload_kb" type="number" label="COM_AIASSISTANT_CONFIG_MAX_TOTAL_KB" description="COM_AIASSISTANT_CONFIG_MAX_TOTAL_KB_DESC" default="250" min="1" max="4096" step="1" filter="integer" />
+		</fieldset>
+	</fields>
+</config>
