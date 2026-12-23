@@ -11,7 +11,7 @@ HTMLHelper::_('script', 'media/com_aiassistant/js/chat.js', ['version' => 'auto'
 	<header class="aia__header">
 		<div>
 			<div class="aia__title">
-				<h1><?php echo Text::_('COM_AIASSISTANT_TITLE'); ?></h1>
+				<h1><?php echo htmlspecialchars($this->assistantName, ENT_QUOTES, 'UTF-8'); ?></h1>
 				<span class="aia__version">v<?php echo htmlspecialchars($this->componentVersion, ENT_QUOTES, 'UTF-8'); ?></span>
 			</div>
 			<label class="aia__model-label" for="aia-model"><?php echo Text::_('COM_AIASSISTANT_MODEL_SELECT'); ?></label>

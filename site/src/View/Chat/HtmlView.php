@@ -4,6 +4,7 @@ namespace Hcc\Component\Aiassistant\Site\View\Chat;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Session\Session;
@@ -22,10 +23,12 @@ class HtmlView extends BaseHtmlView
 	public string $modelError = '';
 	public array $uploadLimits = ['maxFiles' => 3, 'maxFileSizeKb' => 100, 'maxTotalSizeKb' => 250];
 	public int $userId = 0;
-	public string $componentVersion = '1.4.19';
+	public string $assistantName = 'AI Assistant';
+	public string $componentVersion = '1.5.0';
 
 	public function display($tpl = null): void
 	{
+		$this->assistantName = trim((string) ComponentHelper::getParams('com_aiassistant')->get('assistant_name', 'AI Assistant')) ?: 'AI Assistant';
 		$model = $this->getModel();
 		$this->uploadLimits = $model->getUploadLimits();
 		try {
@@ -41,7 +44,7 @@ class HtmlView extends BaseHtmlView
 		$this->projectLoadEndpoint = Uri::root() . 'index.php?option=com_aiassistant&task=chat.loadProject&format=json';
 		$this->projectCreateEndpoint = Uri::root() . 'index.php?option=com_aiassistant&task=chat.createProject&format=json';
 		$this->projectDeleteEndpoint = Uri::root() . 'index.php?option=com_aiassistant&task=chat.deleteProject&format=json';
-		Factory::getApplication()->getDocument()->setTitle(Text::_('COM_AIASSISTANT_TITLE'));
+		Factory::getApplication()->getDocument()->setTitle($this->assistantName);
 		parent::display($tpl);
 	}
 }
